@@ -24,10 +24,11 @@ void USB_Init(wUSBD* wusb,   USBD_HandleTypeDef* hUSBD)
 
 }
 
-void USB_SetDRCallback(wUSBD* wusb,   void (*dr_callback_func)(void))
+void USB_SetDRCallback(wUSBD* wusb, void (*dr_callback_func)(void*), void* ctx)
 {
   //this functions sets the function pointer of the callback that is called when data is ready
   wusb->_DataReady_Callback = dr_callback_func;
+  wusb->_ctx = ctx;
 }
 
 int8_t USB_CDC_Receive_FS_Impl(wUSBD* wusb, uint8_t* buf, uint32_t *len)
@@ -43,7 +44,7 @@ int8_t USB_CDC_Receive_FS_Impl(wUSBD* wusb, uint8_t* buf, uint32_t *len)
 
   if(sts == BUF_ERROR) return USBD_FAIL;
 
-  if(wusb->_DataReady_Callback != NULL) wusb->_DataReady_Callback();
+  if(wusb->_DataReady_Callback != NULL) wusb->_DataReady_Callback(wusb->_ctx);
   return USBD_OK;
 }
 

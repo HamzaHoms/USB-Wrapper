@@ -35,11 +35,12 @@ typedef struct{
 
   uint8_t _tx_buf_inter[USBD_TX_PACKET_BUF_SIZE];
 
-  void (*_DataReady_Callback)(void);
+  void (*_DataReady_Callback)(void*);
+  void* _ctx;
 } wUSBD;
 
 void USB_Init(wUSBD* wusb,   USBD_HandleTypeDef* hUSBD);
-void USB_SetDRCallback(wUSBD* wusb,   void (*dr_callback_func)(void));
+void USB_SetDRCallback(wUSBD* wusb,   void (*dr_callback_func)(void*), void* ctx);
 int8_t USB_CDC_Receive_FS_Impl(wUSBD* wUSBD, uint8_t* buf, uint32_t *len);
 int8_t USB_ReadRXFIFO_G(wUSBD* wUSBD, uint8_t* buf, uint32_t len);
 uint32_t USB_ReadRXFIFO(wUSBD* wUSBD, uint8_t* buf, uint32_t len);
